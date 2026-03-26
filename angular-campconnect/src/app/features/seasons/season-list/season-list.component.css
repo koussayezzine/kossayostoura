@@ -1,0 +1,322 @@
+/* =============================================
+   SeasonListComponent – Styles
+   ============================================= */
+
+.sl-page {
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+
+/* Header */
+.sl-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.75rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.sl-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #1a2b3c;
+    margin: 0;
+}
+
+.sl-subtitle {
+    font-size: 0.875rem;
+    color: #6b7280;
+    margin: 0.25rem 0 0;
+}
+
+/* Buttons */
+.sl-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.55rem 1.1rem;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.sl-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.sl-btn--primary {
+    background: linear-gradient(135deg, #4f46e5, #6d63f5);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(79, 70, 229, 0.32);
+}
+
+.sl-btn--primary:hover:not(:disabled) {
+    background: linear-gradient(135deg, #4338ca, #5b52e0);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(79, 70, 229, 0.42);
+}
+
+.sl-btn--edit {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+}
+
+.sl-btn--edit:hover:not(:disabled) {
+    background: #dbeafe;
+}
+
+.sl-btn--delete {
+    background: #fff1f2;
+    color: #be123c;
+    border: 1px solid #fecdd3;
+}
+
+.sl-btn--delete:hover:not(:disabled) {
+    background: #ffe4e6;
+}
+
+/* Alerts */
+.sl-alert {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.85rem 1.2rem;
+    border-radius: 10px;
+    margin-bottom: 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.sl-alert--error {
+    background: #fff1f2;
+    border: 1px solid #fecdd3;
+    color: #be123c;
+}
+
+.sl-alert-close {
+    margin-left: auto;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    color: inherit;
+    opacity: 0.7;
+    padding: 0 0.25rem;
+    transition: opacity 0.15s;
+}
+
+.sl-alert-close:hover {
+    opacity: 1;
+}
+
+/* Loading */
+.sl-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 3rem;
+    color: #6b7280;
+    gap: 1rem;
+}
+
+.sl-spinner {
+    width: 42px;
+    height: 42px;
+    border: 4px solid #e5e7eb;
+    border-top-color: #4f46e5;
+    border-radius: 50%;
+    animation: sl-spin 0.75s linear infinite;
+}
+
+@keyframes sl-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Empty */
+.sl-empty {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: #6b7280;
+}
+
+.sl-empty-icon {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+}
+
+.sl-empty h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #374151;
+    margin: 0 0 0.5rem;
+}
+
+.sl-empty p {
+    margin: 0 0 1.5rem;
+}
+
+/* Table wrapper */
+.sl-table-wrapper {
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.07);
+    overflow: hidden;
+    border: 1px solid #e5e7eb;
+}
+
+/* Table */
+.sl-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+}
+
+.sl-table thead {
+    background: linear-gradient(135deg, #f5f3ff, #ede9fe);
+}
+
+.sl-table th {
+    padding: 0.85rem 1rem;
+    text-align: left;
+    font-weight: 700;
+    color: #4f46e5;
+    border-bottom: 2px solid #ddd6fe;
+    white-space: nowrap;
+}
+
+.sl-table td {
+    padding: 0.8rem 1rem;
+    color: #374151;
+    border-bottom: 1px solid #f3f4f6;
+    vertical-align: middle;
+}
+
+.sl-row:last-child td {
+    border-bottom: none;
+}
+
+.sl-row:hover {
+    background: #fafafa;
+}
+
+/* Cell helpers */
+.sl-td-index {
+    color: #9ca3af;
+    font-weight: 600;
+    width: 36px;
+}
+
+.sl-td-center {
+    text-align: center;
+}
+
+.sl-th-actions,
+.sl-td-actions {
+    text-align: center;
+}
+
+.sl-td-name {
+    min-width: 160px;
+}
+
+.sl-name {
+    display: block;
+    font-weight: 600;
+    color: #111827;
+}
+
+.sl-desc {
+    display: block;
+    font-size: 0.78rem;
+    color: #9ca3af;
+    margin-top: 2px;
+}
+
+.sl-date {
+    color: #374151;
+    white-space: nowrap;
+}
+
+.sl-na {
+    color: #d1d5db;
+}
+
+/* Price multiplier */
+.sl-multiplier {
+    display: inline-block;
+    padding: 0.15rem 0.55rem;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 0.82rem;
+    background: #f3f4f6;
+    color: #374151;
+}
+
+.sl-multiplier--high {
+    background: #fff7ed;
+    color: #c2410c;
+}
+
+.sl-multiplier--low {
+    background: #f0fdf4;
+    color: #15803d;
+}
+
+/* Campsite id pill */
+.sl-campsite-id {
+    background: #f1f5f9;
+    color: #475569;
+    padding: 0.15rem 0.55rem;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-family: monospace;
+}
+
+/* Badges */
+.sl-badge {
+    display: inline-block;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.sl-badge--success {
+    background: #f0fdf4;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+}
+
+.sl-badge--neutral {
+    background: #f9fafb;
+    color: #6b7280;
+    border: 1px solid #e5e7eb;
+}
+
+/* Action buttons cell */
+.sl-td-actions {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    padding: 0.6rem 0.75rem;
+}
+
+/* Footer */
+.sl-count {
+    padding: 0.75rem 1rem;
+    text-align: right;
+    font-size: 0.8rem;
+    color: #9ca3af;
+    border-top: 1px solid #f3f4f6;
+    margin: 0;
+}

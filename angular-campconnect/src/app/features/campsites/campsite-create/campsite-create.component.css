@@ -1,0 +1,273 @@
+/* =============================================
+   Campsite Form Shared Styles (Create & Edit)
+   ============================================= */
+
+.cf-page {
+    padding: 2rem;
+    max-width: 860px;
+    margin: 0 auto;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+
+/* ---- Header ---- */
+.cf-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 1.75rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.cf-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #111827;
+    margin: 0;
+}
+
+.cf-subtitle {
+    font-size: 0.875rem;
+    color: #6b7280;
+    margin: 0.2rem 0 0;
+}
+
+/* ---- Alerts ---- */
+.cf-alert {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.85rem 1.2rem;
+    border-radius: 10px;
+    margin-bottom: 1.25rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.cf-alert--success {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    color: #15803d;
+}
+
+.cf-alert--error {
+    background: #fff1f2;
+    border: 1px solid #fecdd3;
+    color: #be123c;
+}
+
+.cf-alert-close {
+    margin-left: auto;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    color: inherit;
+    opacity: 0.7;
+    transition: opacity 0.15s;
+    padding: 0 0.25rem;
+}
+
+.cf-alert-close:hover {
+    opacity: 1;
+}
+
+/* ---- Loading ---- */
+.cf-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 3rem;
+    color: #6b7280;
+    gap: 1rem;
+}
+
+.cf-spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #e5e7eb;
+    border-top-color: #2e7d5e;
+    border-radius: 50%;
+    animation: cf-spin 0.75s linear infinite;
+}
+
+@keyframes cf-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ---- Card ---- */
+.cf-card {
+    background: #fff;
+    border-radius: 16px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+}
+
+/* ---- Section ---- */
+.cf-section {
+    padding: 1.75rem 2rem;
+}
+
+.cf-section-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #374151;
+    margin: 0 0 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+/* ---- Grid ---- */
+.cf-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem 1.25rem;
+}
+
+@media (max-width: 640px) {
+    .cf-grid-2 {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ---- Fields ---- */
+.cf-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.cf-field--full {
+    grid-column: 1 / -1;
+}
+
+.cf-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #374151;
+}
+
+.cf-required {
+    color: #dc2626;
+    margin-left: 2px;
+}
+
+.cf-hint {
+    font-weight: 400;
+    color: #9ca3af;
+    font-size: 0.78rem;
+}
+
+/* ---- Inputs ---- */
+.cf-input {
+    width: 100%;
+    padding: 0.6rem 0.9rem;
+    border: 1.5px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    color: #111827;
+    background: #f9fafb;
+    transition: border-color 0.18s, box-shadow 0.18s;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.cf-input:focus {
+    border-color: #2e7d5e;
+    box-shadow: 0 0 0 3px rgba(46, 125, 94, 0.15);
+    background: #fff;
+}
+
+.cf-input--error {
+    border-color: #f87171 !important;
+    background: #fff5f5;
+}
+
+.cf-textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+/* ---- Error messages ---- */
+.cf-error {
+    font-size: 0.78rem;
+    color: #dc2626;
+    font-weight: 500;
+}
+
+/* ---- Checkbox ---- */
+.cf-checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    cursor: pointer;
+    padding: 0.6rem 0;
+}
+
+.cf-checkbox {
+    width: 18px;
+    height: 18px;
+    accent-color: #2e7d5e;
+    cursor: pointer;
+}
+
+.cf-checkbox-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #374151;
+}
+
+/* ---- Actions bar ---- */
+.cf-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    padding: 1.25rem 2rem;
+    background: #f9fafb;
+    border-top: 1px solid #e5e7eb;
+}
+
+/* ---- Buttons ---- */
+.cf-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.6rem 1.25rem;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.cf-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.cf-btn--primary {
+    background: linear-gradient(135deg, #2e7d5e, #43a87d);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(46, 125, 94, 0.3);
+}
+
+.cf-btn--primary:hover:not(:disabled) {
+    background: linear-gradient(135deg, #245f48, #36916a);
+    box-shadow: 0 4px 14px rgba(46, 125, 94, 0.4);
+    transform: translateY(-1px);
+}
+
+.cf-btn--secondary {
+    background: #fff;
+    color: #374151;
+    border: 1.5px solid #d1d5db;
+}
+
+.cf-btn--secondary:hover:not(:disabled) {
+    background: #f3f4f6;
+    border-color: #9ca3af;
+}

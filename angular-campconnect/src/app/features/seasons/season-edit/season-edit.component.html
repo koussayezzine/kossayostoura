@@ -1,0 +1,93 @@
+<section class="sf-page">
+
+    <!-- Header -->
+    <div class="sf-header">
+        <div>
+            <h1 class="sf-title">✏️ Modifier une saison</h1>
+            <p class="sf-subtitle">Modifiez les informations de la saison sélectionnée</p>
+        </div>
+        <button type="button" class="sf-btn sf-btn--secondary" (click)="cancel()">✕ Annuler</button>
+    </div>
+
+    <!-- Success -->
+    <div *ngIf="successMessage" class="sf-alert sf-alert--success">✅ {{ successMessage }}</div>
+
+    <!-- Error -->
+    <div *ngIf="errorMessage" class="sf-alert sf-alert--error">
+        ⚠️ {{ errorMessage }}
+        <button class="sf-alert-close" (click)="errorMessage = ''">✕</button>
+    </div>
+
+    <!-- Loading -->
+    <div *ngIf="isLoading" class="sf-loading">
+        <div class="sf-spinner"></div>
+        <p>Chargement de la saison…</p>
+    </div>
+
+    <!-- Form -->
+    <form *ngIf="!isLoading" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate class="sf-card">
+
+        <div class="sf-section">
+            <h2 class="sf-section-title">📋 Informations de la saison</h2>
+            <div class="sf-grid">
+
+                <!-- Date de début -->
+                <div class="sf-field">
+                    <label class="sf-label" for="se-start">Date de début <span class="sf-required">*</span></label>
+                    <input id="se-start" type="date" formControlName="startDate" class="sf-input"
+                        [class.sf-input--error]="hasError('startDate','required')" />
+                    <span class="sf-error" *ngIf="hasError('startDate','required')">La date de début est
+                        obligatoire.</span>
+                </div>
+
+                <!-- Date de fin -->
+                <div class="sf-field">
+                    <label class="sf-label" for="se-end">Date de fin <span class="sf-required">*</span></label>
+                    <input id="se-end" type="date" formControlName="endDate" class="sf-input"
+                        [class.sf-input--error]="hasError('endDate','required')" />
+                    <span class="sf-error" *ngIf="hasError('endDate','required')">La date de fin est obligatoire.</span>
+                </div>
+
+                <!-- Identifiant du camping -->
+                <div class="sf-field sf-field--full">
+                    <label class="sf-label" for="se-campsite">ID du camping <span class="sf-required">*</span></label>
+                    <input id="se-campsite" type="text" formControlName="campsiteId" class="sf-input"
+                        [class.sf-input--error]="hasError('campsiteId','required')"
+                        placeholder="ex: 64a1b2c3d4e5f6a7b8c9d0e1" />
+                    <span class="sf-error" *ngIf="hasError('campsiteId','required')">L'identifiant du camping est
+                        obligatoire.</span>
+                </div>
+
+                <!-- Modificateur de prix -->
+                <div class="sf-field">
+                    <label class="sf-label" for="se-price">
+                        Modificateur de prix
+                        <span class="sf-hint">(0 = aucun, 1.5 = +50%, 0.8 = -20%)</span>
+                    </label>
+                    <input id="se-price" type="number" step="0.01" min="0" formControlName="priceModifier"
+                        class="sf-input" placeholder="ex: 1.5" />
+                </div>
+
+                <!-- Saison ouverte -->
+                <div class="sf-field sf-field--align-end">
+                    <label class="sf-checkbox-row">
+                        <input type="checkbox" formControlName="isOpen" class="sf-checkbox" id="se-open" />
+                        <span class="sf-checkbox-label">Saison ouverte aux réservations <span
+                                class="sf-required">*</span></span>
+                    </label>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="sf-actions">
+            <button type="button" class="sf-btn sf-btn--secondary" (click)="cancel()">Annuler</button>
+            <button type="submit" class="sf-btn sf-btn--primary" [disabled]="isSaving">
+                <span *ngIf="!isSaving">💾 Enregistrer les modifications</span>
+                <span *ngIf="isSaving">⏳ Enregistrement…</span>
+            </button>
+        </div>
+
+    </form>
+</section>

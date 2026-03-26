@@ -1,0 +1,89 @@
+<section class="cl-page">
+
+  <!-- ===== Header ===== -->
+  <div class="cl-header">
+    <div>
+      <h1 class="cl-title">🏕️ Gestion des Campings</h1>
+      <p class="cl-subtitle">Liste complète des campings disponibles</p>
+    </div>
+    <button class="cl-btn cl-btn--primary" (click)="navigateToCreate()">
+      <span class="cl-btn-icon">＋</span> Ajouter un camping
+    </button>
+  </div>
+
+  <!-- ===== Error Banner ===== -->
+  <div *ngIf="errorMessage" class="cl-alert cl-alert--error">
+    <span class="cl-alert-icon">⚠️</span>
+    {{ errorMessage }}
+    <button class="cl-alert-close" (click)="errorMessage = ''">✕</button>
+  </div>
+
+  <!-- ===== Loading Spinner ===== -->
+  <div *ngIf="isLoading" class="cl-loading">
+    <div class="cl-spinner"></div>
+    <p>Chargement des campings…</p>
+  </div>
+
+  <!-- ===== Empty State ===== -->
+  <div *ngIf="!isLoading && !errorMessage && campsites.length === 0" class="cl-empty">
+    <div class="cl-empty-icon">🏕️</div>
+    <h3>Aucun camping trouvé</h3>
+    <p>Commencez par ajouter votre premier camping.</p>
+    <button class="cl-btn cl-btn--primary" (click)="navigateToCreate()">
+      Ajouter un camping
+    </button>
+  </div>
+
+  <!-- ===== Table ===== -->
+  <div *ngIf="!isLoading && campsites.length > 0" class="cl-table-wrapper">
+    <table class="cl-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Nom</th>
+          <th>Localisation</th>
+          <th>Prix / nuit</th>
+          <th>Note</th>
+          <th>Capacité</th>
+          <th>Disponible</th>
+          <th class="cl-th-actions">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let campsite of campsites; let i = index" class="cl-row">
+          <td class="cl-td-index">{{ i + 1 }}</td>
+          <td class="cl-td-name">
+            <span class="cl-name">{{ campsite.name }}</span>
+          </td>
+          <td>
+            <span class="cl-location">📍 {{ campsite.location }}</span>
+          </td>
+          <td class="cl-td-price">
+            <span class="cl-price">{{ campsite.price | currency:'EUR':'symbol':'1.0-0' }}</span>
+          </td>
+          <td>
+            <span class="cl-rating">⭐ {{ campsite.rating | number:'1.1-1' }}</span>
+          </td>
+          <td class="cl-td-center">{{ campsite.capacity }} pers.</td>
+          <td class="cl-td-center">
+            <span class="cl-badge" [ngClass]="campsite.available ? 'cl-badge--success' : 'cl-badge--danger'">
+              {{ campsite.available ? 'Oui' : 'Non' }}
+            </span>
+          </td>
+          <td class="cl-td-actions">
+            <button class="cl-btn cl-btn--edit" (click)="navigateToEdit(campsite.id)" title="Modifier">
+              ✏️ Modifier
+            </button>
+            <button class="cl-btn cl-btn--delete" [disabled]="deletingId === campsite.id"
+              (click)="deleteCampsite(campsite.id)" title="Supprimer">
+              <span *ngIf="deletingId !== campsite.id">🗑️ Supprimer</span>
+              <span *ngIf="deletingId === campsite.id">⏳…</span>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="cl-count">{{ campsites.length }} camping(s) au total</p>
+  </div>
+
+</section>

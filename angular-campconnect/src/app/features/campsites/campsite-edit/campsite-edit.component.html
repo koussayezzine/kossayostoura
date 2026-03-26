@@ -1,0 +1,115 @@
+<section class="cf-page">
+
+    <!-- Header -->
+    <div class="cf-header">
+        <div>
+            <h1 class="cf-title">✏️ Modifier un camping</h1>
+            <p class="cf-subtitle">Modifiez les informations du camping sélectionné</p>
+        </div>
+        <button type="button" class="cf-btn cf-btn--secondary" (click)="cancel()">
+            ✕ Annuler
+        </button>
+    </div>
+
+    <!-- Success Banner -->
+    <div *ngIf="successMessage" class="cf-alert cf-alert--success">
+        ✅ {{ successMessage }}
+    </div>
+
+    <!-- Error Banner -->
+    <div *ngIf="errorMessage" class="cf-alert cf-alert--error">
+        ⚠️ {{ errorMessage }}
+        <button class="cf-alert-close" (click)="errorMessage = ''">✕</button>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div *ngIf="isLoading" class="cf-loading">
+        <div class="cf-spinner"></div>
+        <p>Chargement des données…</p>
+    </div>
+
+    <!-- Form Card -->
+    <form *ngIf="!isLoading" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate class="cf-card">
+
+        <!-- Section : Informations principales -->
+        <div class="cf-section">
+            <h2 class="cf-section-title">📋 Informations principales</h2>
+            <div class="cf-grid-2">
+
+                <!-- Nom -->
+                <div class="cf-field cf-field--full">
+                    <label class="cf-label" for="ce-name">Nom du camping <span class="cf-required">*</span></label>
+                    <input id="ce-name" type="text" formControlName="name" class="cf-input"
+                        [class.cf-input--error]="hasError('name','required') || hasError('name','minlength')"
+                        placeholder="ex: Camping Les Pins" />
+                    <span class="cf-error" *ngIf="hasError('name','required')">Le nom est obligatoire.</span>
+                    <span class="cf-error" *ngIf="hasError('name','minlength')">Minimum 3 caractères.</span>
+                </div>
+
+                <!-- Localisation -->
+                <div class="cf-field cf-field--full">
+                    <label class="cf-label" for="ce-location">Localisation <span class="cf-required">*</span></label>
+                    <input id="ce-location" type="text" formControlName="location" class="cf-input"
+                        [class.cf-input--error]="hasError('location','required') || hasError('location','minlength')"
+                        placeholder="ex: Tunis, Tunisie" />
+                    <span class="cf-error" *ngIf="hasError('location','required')">La localisation est
+                        obligatoire.</span>
+                    <span class="cf-error" *ngIf="hasError('location','minlength')">Minimum 3 caractères.</span>
+                </div>
+
+                <!-- Description -->
+                <div class="cf-field cf-field--full">
+                    <label class="cf-label" for="ce-desc">Description</label>
+                    <textarea id="ce-desc" formControlName="description" class="cf-input cf-textarea"
+                        placeholder="Décrivez l'environnement, les paysages, les services..." rows="3"></textarea>
+                </div>
+
+                <!-- Prix -->
+                <div class="cf-field">
+                    <label class="cf-label" for="ce-price">Prix / nuit (€) <span class="cf-required">*</span></label>
+                    <input id="ce-price" type="number" min="0" formControlName="price" class="cf-input"
+                        [class.cf-input--error]="hasError('price','required') || hasError('price','min')" />
+                    <span class="cf-error" *ngIf="hasError('price','required')">Le prix est obligatoire.</span>
+                    <span class="cf-error" *ngIf="hasError('price','min')">Le prix doit être positif.</span>
+                </div>
+
+                <!-- Capacité -->
+                <div class="cf-field">
+                    <label class="cf-label" for="ce-capacity">Capacité (personnes) <span
+                            class="cf-required">*</span></label>
+                    <input id="ce-capacity" type="number" min="1" formControlName="capacity" class="cf-input"
+                        [class.cf-input--error]="hasError('capacity','required') || hasError('capacity','min')" />
+                    <span class="cf-error" *ngIf="hasError('capacity','required')">La capacité est obligatoire.</span>
+                    <span class="cf-error" *ngIf="hasError('capacity','min')">Minimum 1 personne.</span>
+                </div>
+
+                <!-- Équipements -->
+                <div class="cf-field cf-field--full">
+                    <label class="cf-label" for="ce-amenities">Équipements <span class="cf-hint">(séparés par des
+                            virgules)</span></label>
+                    <input id="ce-amenities" type="text" formControlName="amenities" class="cf-input"
+                        placeholder="ex: WiFi, Piscine, Barbecue" />
+                </div>
+
+                <!-- Disponible -->
+                <div class="cf-field cf-field--full">
+                    <label class="cf-checkbox-row">
+                        <input type="checkbox" formControlName="available" class="cf-checkbox" id="ce-available" />
+                        <span class="cf-checkbox-label">Disponible à la réservation</span>
+                    </label>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="cf-actions">
+            <button type="button" class="cf-btn cf-btn--secondary" (click)="cancel()">Annuler</button>
+            <button type="submit" class="cf-btn cf-btn--primary" [disabled]="isSaving">
+                <span *ngIf="!isSaving">💾 Enregistrer les modifications</span>
+                <span *ngIf="isSaving">⏳ Enregistrement…</span>
+            </button>
+        </div>
+
+    </form>
+</section>

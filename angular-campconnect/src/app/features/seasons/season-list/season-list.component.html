@@ -1,0 +1,106 @@
+<section class="sl-page">
+
+    <!-- ===== Header ===== -->
+    <div class="sl-header">
+        <div>
+            <h1 class="sl-title">📅 Gestion des Saisons</h1>
+            <p class="sl-subtitle">Liste complète des saisons configurées</p>
+        </div>
+        <button class="sl-btn sl-btn--primary" (click)="navigateToCreate()">
+            <span>＋</span> Ajouter une saison
+        </button>
+    </div>
+
+    <!-- ===== Error Banner ===== -->
+    <div *ngIf="errorMessage" class="sl-alert sl-alert--error">
+        <span>⚠️</span> {{ errorMessage }}
+        <button class="sl-alert-close" (click)="errorMessage = ''">✕</button>
+    </div>
+
+    <!-- ===== Loading ===== -->
+    <div *ngIf="isLoading" class="sl-loading">
+        <div class="sl-spinner"></div>
+        <p>Chargement des saisons…</p>
+    </div>
+
+    <!-- ===== Empty State ===== -->
+    <div *ngIf="!isLoading && !errorMessage && seasons.length === 0" class="sl-empty">
+        <div class="sl-empty-icon">📅</div>
+        <h3>Aucune saison trouvée</h3>
+        <p>Commencez par configurer votre première saison.</p>
+        <button class="sl-btn sl-btn--primary" (click)="navigateToCreate()">
+            Ajouter une saison
+        </button>
+    </div>
+
+    <!-- ===== Table ===== -->
+    <div *ngIf="!isLoading && seasons.length > 0" class="sl-table-wrapper">
+        <table class="sl-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Nom</th>
+                    <th>Début</th>
+                    <th>Fin</th>
+                    <th>Multiplicateur</th>
+                    <th>Active</th>
+                    <th>Camping lié</th>
+                    <th class="sl-th-actions">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let season of seasons; let i = index" class="sl-row">
+
+                    <td class="sl-td-index">{{ i + 1 }}</td>
+
+                    <td class="sl-td-name">
+                        <span class="sl-name">{{ season.name ?? '—' }}</span>
+                    </td>
+
+                    <td>
+                        <span class="sl-date">{{ formatDate(season.startDate) }}</span>
+                    </td>
+
+                    <td>
+                        <span class="sl-date">{{ formatDate(season.endDate) }}</span>
+                    </td>
+
+                    <td class="sl-td-center">
+                        <span *ngIf="season.priceModifier != null" class="sl-multiplier"
+                            [class.sl-multiplier--high]="season.priceModifier > 1"
+                            [class.sl-multiplier--low]="season.priceModifier < 1">
+                            ×{{ season.priceModifier | number:'1.1-2' }}
+                        </span>
+                        <span *ngIf="season.priceModifier == null" class="sl-na">—</span>
+                    </td>
+
+                    <td class="sl-td-center">
+                        <span class="sl-badge" [ngClass]="season.isOpen ? 'sl-badge--success' : 'sl-badge--neutral'">
+                            {{ season.isOpen ? '✓ Oui' : '✗ Non' }}
+                        </span>
+                    </td>
+
+                    <td class="sl-td-center">
+                        <span *ngIf="season.campsiteId" class="sl-campsite-id">{{ season.campsiteId }}</span>
+                        <span *ngIf="!season.campsiteId" class="sl-na">—</span>
+                    </td>
+
+                    <td class="sl-td-actions">
+                        <button class="sl-btn sl-btn--edit" (click)="navigateToEdit(season.id)"
+                            title="Modifier cette saison">
+                            ✏️ Modifier
+                        </button>
+                        <button class="sl-btn sl-btn--delete" [disabled]="deletingId === season.id"
+                            (click)="deleteSeason(season.id)" title="Supprimer cette saison">
+                            <span *ngIf="deletingId !== season.id">🗑️ Supprimer</span>
+                            <span *ngIf="deletingId === season.id">⏳…</span>
+                        </button>
+                    </td>
+
+                </tr>
+            </tbody>
+        </table>
+        <p class="sl-count">{{ seasons.length }} saison(s) au total</p>
+    </div>
+
+</section>
